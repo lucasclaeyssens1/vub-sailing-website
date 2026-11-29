@@ -140,6 +140,18 @@ p { margin: 0 0 1em; }
   background: linear-gradient(0deg, rgba(11, 23, 48, .85), rgba(11, 23, 48, 0)); opacity: calc(var(--p, 1) * 1.6 - .6); }
 .grow__caption h2, .grow__caption p { text-shadow: var(--tshadow); max-width: 30em; }
 .grow__caption p { color: #E6EBF5; font-size: 1.12rem; margin: 0; }
+/* Phones: show the whole photo (no heavy crop, no zoom); the caption moves under the photo. */
+@media (max-width: 760px) {
+  .grow { height: auto; overflow: visible; clip-path: none; background: none; }
+  .grow img { height: auto; transform: none; object-fit: contain;
+    clip-path: inset(calc((1 - var(--p, 1)) * 6%) calc((1 - var(--p, 1)) * 8%) round calc((1 - var(--p, 1)) * 24px)); }
+  .grow__caption { position: static; color: var(--text); background: none; opacity: 1; padding: 22px 0 0; }
+  .grow__caption .eyebrow { color: var(--accent) !important; }
+  .grow__caption h2, .grow__caption p { text-shadow: none; }
+  .grow__caption p { color: var(--muted); }
+  .hero { height: calc(78svh - var(--nav-h)); min-height: 440px; }
+  .hero__img { object-position: 30% 50%; transform: scale(calc(1 + var(--p, 0) * .06)); }
+}
 .photo-credit { font-size: .75rem; color: var(--muted); margin-top: 10px; text-align: right; }
 
 /* Research: sticky title left, themes scrolling past on the right */
