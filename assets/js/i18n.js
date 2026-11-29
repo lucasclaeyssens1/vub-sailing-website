@@ -29,6 +29,7 @@ window.I18N = {
     "credit.se": "Photo: Sailing Energy / World Sailing",
     "next.contact.p": "Support the project or work with us.",
     "and": "and",
+    "contact.ig": "Follow us on Instagram",
 
     /* Home */
     "home.hero.alt": "The Belgian Nacra 17 BEL 99 foiling over deep blue water, seen from above",
@@ -120,7 +121,7 @@ window.I18N = {
     "team.role.prof.avrg": "Professor · AVRG",
     "team.role.coach": "Technical coach",
     "team.role.perf": "Performance expert, WWSV",
-    "team.boat.alt": "The Nacra 17 BEL 99 of Eline and Lucas foiling at sea",
+    "team.boat.alt": "The Nacra 17 of Eline and Lucas foiling under a Belgian gennaker at the Olympic Games, Marseille 2024",
     "team.role.marcom": "Head of MarCom, VUB",
     "team.role.ts": "Head of Top Sport and Study, VUB",
     "team.group.ph": "A team photo with everyone involved is coming soon.",
@@ -129,7 +130,7 @@ window.I18N = {
     "partners.eyebrow": "Partners",
     "partners.title": "University knowledge, on the water",
     "partners.lead": "The VUB research groups and MarCom form the base of VUB Sailing. External sponsors support Eline and Lucas. For VUB Sailing itself we are still looking for extra support.",
-    "partners.img.alt": "The Nacra 17 BEL 99 foiling, with Port of Antwerp-Bruges and Sport Vlaanderen on the mainsail",
+    "partners.img.alt": "Eline and Lucas foiling on the trapeze, with Port of Antwerp-Bruges and Sport Vlaanderen on the mainsail",
     "partners.main.eyebrow": "Research groups",
     "partners.main.title": "The base",
     "partners.tag.vub": "VUB research group",

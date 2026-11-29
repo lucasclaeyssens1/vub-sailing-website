@@ -375,3 +375,10 @@ p { margin: 0 0 1em; }
 
 .contact-mail { display: flex; align-items: center; gap: 10px; }
 .contact-mail svg { color: var(--accent-2); flex: none; }
+.ig-link { display: inline-flex !important; align-items: center; gap: 8px; }
+.ig-link svg { color: var(--accent); flex: none; transition: transform .2s; }
+.ig-link:hover svg { transform: scale(1.12); }
+.contact-mail span { color: var(--muted); font-size: .92rem; }
+.photo-credit--inline { text-align: center; margin-top: 8px; }
+.contained-photo { margin: 0 auto; max-width: 1180px; }
+.contained-photo img { width: 100%; border-radius: var(--radius); }

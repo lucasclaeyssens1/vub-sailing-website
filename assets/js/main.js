@@ -7,6 +7,7 @@
 
 const SITE = {
   email: "lucas.claeyssens1@gmail.com",
+  instagram: "https://www.instagram.com/nacra17bel/",
   // The main menu. All pages are equal. "key" is the translation key, "nl" the Dutch text.
   NAV: [
     { href: "index.html", key: "nav.home", nl: "Home" },
@@ -65,6 +66,7 @@ function renderFooter() {
           <h4 data-i18n="footer.contact">Contact</h4>
           <ul>
             <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+            <li><a class="ig-link" href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="Instagram @nacra17bel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@nacra17bel</span></a></li>
             <li><a href="login.html" data-i18n="footer.login">Login coaches</a></li>
           </ul>
         </div>
