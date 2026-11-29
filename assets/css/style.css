@@ -129,7 +129,7 @@ p { margin: 0 0 1em; }
 /* Signature: the orange curve, drawn under a heading */
 .swoosh { display: block; width: 120px; height: 14px; margin: 2px 0 22px; overflow: visible; }
 .center .swoosh, .swoosh.mid { margin-inline: auto; }
-.swoosh path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 150; stroke-dashoffset: 150; transition: stroke-dashoffset 1.2s var(--ease) .1s; }
+.swoosh path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 170; stroke-dashoffset: 170; transition: stroke-dashoffset 1.2s var(--ease) .1s; }
 .in .swoosh path, .in + .swoosh path, .no-io .swoosh path { stroke-dashoffset: 0; }
 
 /* Image that opens from a rounded card to full width as it scrolls in */
@@ -233,7 +233,7 @@ p { margin: 0 0 1em; }
 .orbit { display: grid; grid-template-columns: 1fr minmax(0, 1.25fr) 1fr; gap: 10px 44px; align-items: center; margin-top: 46px;
   grid-template-areas: "a1 boat b1" "a2 boat b2" "a3 boat b3"; }
 .orbit__boat { grid-area: boat; margin: 0; }
-.orbit__boat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 50%; border-radius: var(--radius); }
+.orbit__boat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; border-radius: var(--radius); }
 .orbit .crew__item { border-top: 0; padding: 18px 0; position: relative; }
 .orbit__item--l { text-align: right; }
 .orbit .crew__item::after { content: ""; position: absolute; top: 30px; width: 30px; height: 2px; background: var(--accent); }
@@ -241,7 +241,7 @@ p { margin: 0 0 1em; }
 .orbit__item--r::after { left: -38px; }
 @media (max-width: 860px) {
   .orbit { grid-template-columns: minmax(0, 1fr); gap: 0; grid-template-areas: "boat" "a1" "a2" "a3" "b1" "b2" "b3"; }
-  .orbit__boat img { aspect-ratio: 3 / 2; margin-bottom: 10px; }
+  .orbit__boat img { margin-bottom: 10px; }
   .orbit .crew__item, .orbit__item--l { text-align: left; border-top: 1px solid var(--line); }
   .orbit .crew__item::after { display: none; }
 }
@@ -372,3 +372,6 @@ p { margin: 0 0 1em; }
   .words .w { opacity: 1; }
   .swoosh path { stroke-dashoffset: 0; }
 }
+
+.contact-mail { display: flex; align-items: center; gap: 10px; }
+.contact-mail svg { color: var(--accent-2); flex: none; }

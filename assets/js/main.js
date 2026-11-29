@@ -146,7 +146,7 @@ function initMenu() {
 function addSwooshes() {
   document.querySelectorAll("[data-swoosh]").forEach((h) => {
     h.insertAdjacentHTML("afterend",
-      `<svg class="swoosh${h.closest(".center") ? " mid" : ""}" viewBox="0 0 132 14" aria-hidden="true"><path d="M2 4 C 40 14, 92 14, 130 2"/></svg>`);
+      `<svg class="swoosh${h.closest(".center") ? " mid" : ""}" viewBox="0 0 132 14" aria-hidden="true"><path d="M2 7 Q 18 1, 34 7 T 66 7 T 98 7 T 130 7"/></svg>`);
   });
 }
 
