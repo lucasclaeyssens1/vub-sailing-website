@@ -8,5 +8,5 @@
 window.VUB_CONFIG = {
   SUPABASE_URL: "https://hbgptyjcbvebwrmxiopm.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_Yql1iRzenJW76b0n1jRtHw_JrT0TT4Q",
-  API_URL: "",
+  API_URL: "https://vub-sailing-analysis.onrender.com",
 };
