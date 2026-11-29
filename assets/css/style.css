@@ -229,6 +229,30 @@ p { margin: 0 0 1em; }
 .crew__lead { font-weight: 600; color: var(--accent-2); font-size: .95rem; margin-bottom: 8px !important; }
 .crew__item p { color: var(--muted); margin: 0; font-size: .98rem; }
 @media (max-width: 860px) { .crew { grid-template-columns: 1fr; } }
+/* Crew: the boat in the middle, the groups around it */
+.orbit { display: grid; grid-template-columns: 1fr minmax(0, 1.25fr) 1fr; gap: 10px 44px; align-items: center; margin-top: 46px;
+  grid-template-areas: "a1 boat b1" "a2 boat b2" "a3 boat b3"; }
+.orbit__boat { grid-area: boat; margin: 0; }
+.orbit__boat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 50%; border-radius: var(--radius); }
+.orbit .crew__item { border-top: 0; padding: 18px 0; position: relative; }
+.orbit__item--l { text-align: right; }
+.orbit .crew__item::after { content: ""; position: absolute; top: 30px; width: 30px; height: 2px; background: var(--accent); }
+.orbit__item--l::after { right: -38px; }
+.orbit__item--r::after { left: -38px; }
+@media (max-width: 860px) {
+  .orbit { grid-template-columns: minmax(0, 1fr); gap: 0; grid-template-areas: "boat" "a1" "a2" "a3" "b1" "b2" "b3"; }
+  .orbit__boat img { aspect-ratio: 3 / 2; margin-bottom: 10px; }
+  .orbit .crew__item, .orbit__item--l { text-align: left; border-top: 1px solid var(--line); }
+  .orbit .crew__item::after { display: none; }
+}
+/* Eline and Lucas: compact cards */
+.athletes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+.athlete { display: flex; gap: 20px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.athlete__img { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; flex: none; }
+.athlete h3 { font-size: 1.25rem; margin: 0 0 2px; }
+.athlete .member__role { color: var(--accent); font-weight: 600; }
+.athlete__text { margin: 8px 0 0; color: var(--muted); font-size: .93rem; }
+@media (max-width: 760px) { .athletes { grid-template-columns: 1fr; } .athlete__img { width: 84px; height: 84px; } }
 .team-photo .placeholder-photo { min-height: clamp(260px, 42vw, 520px); background: var(--surface); }
 .team-photo__img { width: 100%; border-radius: var(--radius); }
 .members { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
