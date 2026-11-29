@@ -42,7 +42,7 @@ window.I18N = {
     "home.origin": "It started with the Olympic Nacra 17 campaign of Eline Verstraelen and Lucas Claeyssens, on their way to Los Angeles 2028. A boat as complex as the Nacra 17 takes a lot of technical knowledge. We build that knowledge together.",
     "home.img1.alt": "Nacra 17 foiling downwind under an orange and red gennaker",
     "home.img1.t": "Knowledge makes the difference",
-    "home.img1.p": "A foiling catamaran is a complex boat. The better you understand it, the more you get out of it.",
+    "home.img1.p": "A foiling catamaran is a complex boat. Knowing the ideal settings perfectly is essential.",
     "home.res.eyebrow": "Research",
     "home.res.title": "What we work on",
     "home.res.lead": "Four themes, together with research groups of the VUB.",
