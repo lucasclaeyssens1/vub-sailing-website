@@ -27,6 +27,7 @@ window.I18N = {
     "footer.login": "Coach login",
     "footer.credits": "Photos: Sailing Energy / World Sailing and the team",
     "credit.se": "Photo: Sailing Energy / World Sailing",
+    "credit.se.worlds": "Photo: Sailing Energy, Worlds Cagliari 2025",
     "next.contact.p": "Support the project or work with us.",
     "and": "and",
     "contact.ig": "Follow us on Instagram",
@@ -130,7 +131,7 @@ window.I18N = {
     "partners.eyebrow": "Partners",
     "partners.title": "University knowledge, on the water",
     "partners.lead": "The VUB research groups and MarCom form the base of VUB Sailing. External sponsors support Eline and Lucas. For VUB Sailing itself we are still looking for extra support.",
-    "partners.img.alt": "Eline and Lucas foiling on the trapeze, with Port of Antwerp-Bruges and Sport Vlaanderen on the mainsail",
+    "partners.img.alt": "The Nacra 17 of Eline and Lucas on its foils under gennaker",
     "partners.main.eyebrow": "Research groups",
     "partners.main.title": "The base",
     "partners.tag.vub": "VUB research group",
@@ -154,9 +155,9 @@ window.I18N = {
 
     /* Contact */
     "contact.eyebrow": "Become a partner",
-    "contact.title": "Sail with us to LA 2028",
+    "contact.title": "Go to sea with us",
     "contact.lead": "Sponsors and partners make the research and the campaign possible. Tell us who you are, and we will get back to you.",
-    "contact.img.alt": "Nacra 17 on its foils under gennaker",
+    "contact.img.alt": "The Nacra 17 BEL 99 under a Belgian gennaker, photographed from the water, half above and half below the waterline",
     "contact.why.title": "Why partner with us",
     "contact.b1.t": "An Olympic campaign",
     "contact.b1.p": "Visibility with a Belgian Nacra 17 team on its way to Los Angeles 2028.",

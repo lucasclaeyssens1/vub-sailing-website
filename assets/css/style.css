@@ -382,3 +382,10 @@ p { margin: 0 0 1em; }
 .photo-credit--inline { text-align: center; margin-top: 8px; }
 .contained-photo { margin: 0 auto; max-width: 1180px; }
 .contained-photo img { width: 100%; border-radius: var(--radius); }
+.page-hero--split { text-align: left; }
+.split-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+.page-hero--split h1 { margin-inline: 0; }
+.split-hero__img { margin: 0; }
+.split-hero__img img { width: 100%; max-width: 480px; margin-left: auto; border-radius: var(--radius); box-shadow: 0 30px 60px rgba(11, 23, 48, .18); }
+.split-hero__img .photo-credit { max-width: 480px; margin-left: auto; }
+@media (max-width: 860px) { .split-hero { grid-template-columns: 1fr; } .split-hero__img img, .split-hero__img .photo-credit { margin-inline: auto; } }
