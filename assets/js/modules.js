@@ -32,6 +32,36 @@ window.VUB_MODULES = [
         ],
       },
       {
+        id: "sessions",
+        label: { en: "Compare sessions", nl: "Sessies vergelijken" },
+        help: {
+          en: "Upload 2 to 6 session CSVs together. Each is analysed, then the sessions are compared, only with similar wind and sea state: which was best, and what did the best sessions have in common? Gear is optional (needed to compare gear).",
+          nl: "Upload 2 tot 6 sessie-CSV's samen. Elke sessie wordt geanalyseerd en daarna vergeleken, enkel bij vergelijkbare wind en zeegang: welke was de beste, en wat hadden de beste sessies gemeen? Materiaal is optioneel (nodig om materiaal te vergelijken).",
+        },
+        files: [],
+        fields: [],
+        // repeated block per session: names get _1, _2, ... (the server reads file_1, sea_state_1, ...)
+        sessions: {
+          min: 2, max: 6,
+          label: { en: "Session", nl: "Sessie" },
+          add: { en: "+ Add session", nl: "+ Sessie toevoegen" },
+          remove: { en: "Remove", nl: "Verwijderen" },
+          file: { id: "file", label: { en: "Session CSV", nl: "Sessie-CSV" }, accept: ".csv" },
+          fields: [
+            { id: "sea_state", label: { en: "Sea state", nl: "Zeegang" }, type: "select", required: true,
+              options: [["flat", { en: "Flat", nl: "Vlak" }], ["small chop", { en: "Small chop", nl: "Kleine chop" }],
+                ["chop", { en: "Chop", nl: "Chop" }], ["waves", { en: "Waves", nl: "Golven" }],
+                ["big waves / swell", { en: "Big waves / swell", nl: "Grote golven / deining" }]] },
+            { id: "mainsail", label: { en: "Mainsail no. (optional)", nl: "Grootzeil nr. (optioneel)" }, type: "text", col: 3 },
+            { id: "jib", label: { en: "Jib no. (optional)", nl: "Fok nr. (optioneel)" }, type: "text", col: 3 },
+            { id: "kite", label: { en: "Kite no. (optional)", nl: "Gennaker nr. (optioneel)" }, type: "text", col: 3 },
+            { id: "foil_starboard", label: { en: "Starboard foil (optional)", nl: "Stuurboord foil (optioneel)" }, type: "text", col: 3 },
+            { id: "foil_port", label: { en: "Port foil (optional)", nl: "Bakboord foil (optioneel)" }, type: "text", col: 3 },
+            { id: "wind_kn", label: { en: "Wind (kn), only without wind sensor", nl: "Wind (kn), enkel zonder windsensor" }, type: "number", col: 3 },
+          ],
+        },
+      },
+      {
         id: "compare",
         label: { en: "Compare two boats", nl: "Twee boten vergelijken" },
         help: {

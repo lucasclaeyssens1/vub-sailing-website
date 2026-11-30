@@ -49,13 +49,65 @@
     return `<div class="field"><label for="${id}">${ml(f.label)}</label>${input}</div>`;
   }
 
+  // A report with "sessions": one block (CSV + its own fields) per session; field names get _1, _2, ...
+  function sessionBlock(i) {
+    const s = rep.sessions;
+    const fs = s.fields.map((x) => ({ ...x, id: `${x.id}_${i}` }));
+    const small = fs.filter((x) => x.col === 3);
+    const big = fs.filter((x) => x.col !== 3);
+    return `<fieldset class="session-block">
+      <legend>${ml(s.label)} ${i}</legend>
+      <label class="drop">
+        <input type="file" name="${s.file.id}_${i}" accept="${s.file.accept}" required>
+        <strong>${ml(s.file.label)}</strong><br><span data-i18n="portal.drop">${t("portal.drop")}</span>
+        <div class="drop__files"></div>
+      </label>
+      ${big.map(fieldHtml).join("")}
+      ${small.length ? `<div class="grid-3">${small.map(fieldHtml).join("")}</div>` : ""}
+    </fieldset>`;
+  }
+
+  function wireDrops(root) {
+    root.querySelectorAll(".drop input").forEach((inp) => {
+      const out = inp.parentElement.querySelector(".drop__files");
+      inp.addEventListener("change", () => { out.textContent = [...inp.files].map((x) => x.name).join(", "); });
+      ["dragenter", "dragover"].forEach((ev) => inp.addEventListener(ev, () => inp.parentElement.classList.add("over")));
+      ["dragleave", "drop"].forEach((ev) => inp.addEventListener(ev, () => inp.parentElement.classList.remove("over")));
+    });
+  }
+
+  function wireSessions(f) {
+    const s = rep.sessions;
+    const box = f.querySelector("#sessions");
+    const add = f.querySelector("#ses-add");
+    const del = f.querySelector("#ses-remove");
+    const update = () => {
+      const n = box.children.length;
+      add.disabled = n >= s.max;
+      del.disabled = n <= s.min;
+    };
+    add.addEventListener("click", () => {      // append, so files already chosen in other blocks stay
+      box.insertAdjacentHTML("beforeend", sessionBlock(box.children.length + 1));
+      wireDrops(box.lastElementChild);
+      update();
+    });
+    del.addEventListener("click", () => { if (box.children.length > s.min) box.lastElementChild.remove(); update(); });
+    update();
+  }
+
   function renderForm() {
     const f = $("run-form");
     const small = rep.fields.filter((x) => x.col === 3);
     const big = rep.fields.filter((x) => x.col !== 3);
+    const s = rep.sessions;
     f.innerHTML = `
       <h2>${ml(rep.label)}</h2>
       <p class="form__small" style="margin:0 0 18px">${ml(rep.help)}</p>
+      ${s ? `<div id="sessions">${Array.from({ length: s.min }, (_, k) => sessionBlock(k + 1)).join("")}</div>
+        <div class="session-actions">
+          <button type="button" class="btn btn--ghost" id="ses-add">${ml(s.add)}</button>
+          <button type="button" class="btn btn--ghost" id="ses-remove">${ml(s.remove)}</button>
+        </div>` : ""}
       ${rep.files.map((x) => `
         <label class="drop">
           <input type="file" name="${x.id}" accept="${x.accept}" ${x.multiple ? "multiple" : ""} required>
@@ -68,12 +120,8 @@
       <div class="alert alert--error" id="run-error" role="alert"></div>
       <div class="alert alert--info" id="run-info" role="status"></div>
       <button class="btn btn--primary" type="submit"><span class="spinner"></span><span data-i18n="portal.run">${t("portal.run")}</span></button>`;
-    f.querySelectorAll(".drop input").forEach((inp) => {
-      const out = inp.parentElement.querySelector(".drop__files");
-      inp.addEventListener("change", () => { out.textContent = [...inp.files].map((x) => x.name).join(", "); });
-      ["dragenter", "dragover"].forEach((ev) => inp.addEventListener(ev, () => inp.parentElement.classList.add("over")));
-      ["dragleave", "drop"].forEach((ev) => inp.addEventListener(ev, () => inp.parentElement.classList.remove("over")));
-    });
+    wireDrops(f);
+    if (s) wireSessions(f);
   }
 
   function renderAll() { renderModules(); renderTabs(); renderForm(); }

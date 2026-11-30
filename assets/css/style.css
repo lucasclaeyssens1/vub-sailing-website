@@ -343,6 +343,9 @@ p { margin: 0 0 1em; }
 .drop strong { color: var(--text); }
 .drop__files { margin-top: 8px; font-size: .9rem; color: var(--accent-2); font-weight: 600; word-break: break-all; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; }
+.session-block { border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px 4px; margin: 0 0 16px; }
+.session-block legend { font-weight: 700; padding: 0 6px; }
+.session-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 22px; }
 @media (max-width: 960px) { .portal-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
 .reports { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
