@@ -126,12 +126,109 @@
 
   function renderAll() { renderModules(); renderTabs(); renderForm(); }
 
+  /* ---------- Shared report archive (Supabase table "reports" + private bucket "reports") ----------
+     Every report is saved for the whole team, with the name of who ran it (filled in by the database).
+     Set up once with supabase/reports-archive.sql. Without it (or in preview mode) the list falls back
+     to "reports made in this browser session", like before. */
+  const sb = window.VUB_AUTH && window.VUB_AUTH.client;
+  let archive = null;          // rows from the shared archive; null = archive not available
+  let myId = null;             // logged-in user's id: only your own reports can be deleted
+  const fileUrls = {};         // path -> local blob URL, so a report is downloaded only once
+
+  const repLabel = (m, r) => {
+    const M = MODULES.find((x) => x.id === m);
+    const R = M && M.reports.find((x) => x.id === r);
+    return R ? ml(R.label) : esc(r);
+  };
+  const fmt = (iso) => new Date(iso).toLocaleString(lang() === "nl" ? "nl-BE" : "en-GB",
+    { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+  function setListHeading(shared) {
+    const h = $("reports-title"), p = $("reports-note");
+    h.dataset.i18n = shared ? "portal.archive.title" : "portal.reports";
+    p.dataset.i18n = shared ? "portal.archive.note" : "portal.reports.note";
+    h.textContent = t(h.dataset.i18n); p.textContent = t(p.dataset.i18n);
+  }
+
   function renderReports() {
-    if (!reports.length) return;
-    $("reports").innerHTML = reports.map((r, i) => `
+    const ul = $("reports");
+    const empty = `<li class="empty">${t("portal.reports.empty")}</li>`;
+    if (archive) {
+      ul.innerHTML = archive.length ? archive.map((r) => `
+      <li><span><strong>${esc(r.file_name)}</strong><br>
+        <small class="reports__meta">${repLabel(r.module, r.report)} · ${esc(fmt(r.created_at))}<br>
+        ${t("portal.archive.by")} <b>${esc(r.created_by_name || r.created_by_email || "?")}</b></small></span>
+      <span class="reports__act">
+        <a href="#" data-open="${esc(r.path)}">${t("portal.open")}</a>
+        <a href="#" data-dl="${esc(r.path)}" data-name="${esc(r.file_name)}">${t("portal.download")}</a>
+        ${myId && r.created_by === myId ? `<a href="#" class="reports__del" data-del="${esc(r.id)}" data-path="${esc(r.path)}">${t("portal.archive.delete")}</a>` : ""}
+      </span></li>`).join("") : empty;
+      return;
+    }
+    ul.innerHTML = reports.length ? reports.map((r) => `
       <li><span>${esc(r.name)}<br><small style="color:var(--muted)">${esc(r.when)}</small></span>
       <span><a href="${r.url}" target="_blank" rel="noopener">${t("portal.open")}</a> ·
-      <a href="${r.url}" download="${esc(r.name)}">${t("portal.download")}</a></span></li>`).join("");
+      <a href="${r.url}" download="${esc(r.name)}">${t("portal.download")}</a></span></li>`).join("") : empty;
+  }
+
+  async function loadArchive() {
+    if (!sb || (currentUser && currentUser.preview)) { archive = null; setListHeading(false); renderReports(); return; }
+    const { data: s } = await sb.auth.getSession();
+    myId = s.session ? s.session.user.id : null;
+    const { data, error } = await sb.from("reports").select("*").order("created_at", { ascending: false }).limit(300);
+    if (error) {                                   // table not created yet: keep the session-only list
+      archive = null; setListHeading(false); renderReports();
+      say("portal-info", t("portal.archive.off"));
+      return;
+    }
+    archive = data; setListHeading(true); renderReports();
+  }
+
+  // Upload the report file, then add its row (the database adds who ran it and when).
+  async function saveReport(blob, name, form) {
+    const safe = name.replace(/[^\w.\-]+/g, "_");
+    const path = `${mod.id}/${rep.id}/${new Date().toISOString().slice(0, 10)}/${Date.now()}_${safe}`;
+    const up = await sb.storage.from("reports").upload(path, blob, { contentType: blob.type || "text/html", upsert: false });
+    if (up.error) throw up.error;
+    const src = [...form.querySelectorAll("input[type=file]")].flatMap((i) => [...i.files].map((f) => f.name)).join(", ");
+    const ins = await sb.from("reports").insert({ module: mod.id, report: rep.id, file_name: name, path, source_files: src })
+      .select().single();
+    if (ins.error) { await sb.storage.from("reports").remove([path]); throw ins.error; }
+    fileUrls[path] = URL.createObjectURL(blob);
+    archive.unshift(ins.data);
+    renderReports();
+  }
+
+  async function onListClick(e) {
+    const a = e.target.closest("a[data-open], a[data-dl], a[data-del]");
+    if (!a || !archive) return;
+    e.preventDefault();
+    say("run-error", "");
+    if (a.dataset.del) {
+      if (!confirm(t("portal.archive.confirm"))) return;
+      const { error } = await sb.from("reports").delete().eq("id", a.dataset.del);
+      if (error) { say("run-error", `${t("portal.archive.delfail")} ${error.message}`); return; }
+      await sb.storage.from("reports").remove([a.dataset.path]);
+      archive = archive.filter((r) => r.id !== a.dataset.del);
+      renderReports();
+      return;
+    }
+    const path = a.dataset.open || a.dataset.dl;
+    const w = a.dataset.open ? window.open("", "_blank") : null;   // open the tab now, so it is not blocked
+    try {
+      if (!fileUrls[path]) {
+        const { data, error } = await sb.storage.from("reports").download(path);
+        if (error) throw error;
+        fileUrls[path] = URL.createObjectURL(data);
+      }
+      if (w) { w.location.href = fileUrls[path]; return; }
+      const link = document.createElement("a");
+      link.href = fileUrls[path]; link.download = a.dataset.name;
+      document.body.appendChild(link); link.click(); link.remove();
+    } catch (err) {
+      if (w) w.close();
+      say("run-error", `${t("portal.archive.openfail")} ${err.message}`);
+    }
   }
 
   const say = (id, msg) => { const el = $(id); if (el) { el.textContent = msg; el.classList.toggle("show", Boolean(msg)); } };
@@ -164,10 +261,24 @@
       const cd = res.headers.get("Content-Disposition") || "";
       const name = (cd.match(/filename="?([^"]+)"?/) || [])[1] || `${mod.id}_${rep.id}.html`;
       const url = URL.createObjectURL(blob);
-      reports.unshift({ name, url, when: new Date().toLocaleString() });
-      renderReports();
-      say("run-info", t("portal.done"));
       window.open(url, "_blank", "noopener");
+      if (archive) {
+        try {
+          await saveReport(blob, name, form);
+          say("run-info", t("portal.archive.saved"));
+        } catch (err) {               // the report itself worked: keep it in the local list and say why it wasn't saved
+          archive = null; setListHeading(false);
+          reports.unshift({ name, url, when: new Date().toLocaleString() });
+          renderReports();
+          say("run-info", t("portal.done"));
+          const why = /row-level security|violates/i.test(err.message || "") ? t("portal.archive.notteam") : err.message;
+          say("run-error", `${t("portal.archive.savefail")} ${why}`);
+        }
+      } else {
+        reports.unshift({ name, url, when: new Date().toLocaleString() });
+        renderReports();
+        say("run-info", t("portal.done"));
+      }
     } catch (err) {
       say("run-info", "");
       say("run-error", `${t("portal.failed")} ${err.message}`);
@@ -204,6 +315,8 @@
     $("user-email").textContent = user.email;
     renderAll();
     $("run-form").addEventListener("submit", run);
+    $("reports").addEventListener("click", onListClick);
     checkApi();
+    loadArchive();
   });
 })();
