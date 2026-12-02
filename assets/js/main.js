@@ -39,7 +39,7 @@ function renderHeader() {
             <button type="button" data-lang="nl" aria-pressed="false">NL</button>
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
-          <a class="nav__login" href="login.html"${page === "login.html" || page === "portal.html" ? ' aria-current="page"' : ""}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="footer.login">Login coaches</span></a>
+          <a class="nav__login" href="login.html"${page === "login.html" || page === "portal.html" ? ' aria-current="page"' : ""}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="footer.login">Teamlogin</span></a>
         </div>
       </nav>
     </div>
@@ -67,7 +67,7 @@ function renderFooter() {
           <ul>
             <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
             <li><a class="ig-link" href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="Instagram @nacra17bel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@nacra17bel</span></a></li>
-            <li><a href="login.html" data-i18n="footer.login">Login coaches</a></li>
+            <li><a href="login.html" data-i18n="footer.login">Teamlogin</a></li>
           </ul>
         </div>
       </div>

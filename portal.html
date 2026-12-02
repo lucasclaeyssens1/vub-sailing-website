@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Analyseportaal | VUB Sailing</title>
+  <title>Teamportaal | VUB Sailing</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1730'/%3E%3Cpath d='M34 10 L34 46 L50 46 Z' fill='%23fff'/%3E%3Cpath d='M31 16 L31 46 L17 46 Z' fill='%23fff' opacity='.7'/%3E%3Crect x='14' y='50' width='38' height='3' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
   <style>#portal-app { visibility: hidden; } .authed #portal-app { visibility: visible; }</style>
 </head>
 <body class="page-plain" data-title-key="meta.title.portal">
@@ -21,7 +21,7 @@
         <div class="portal__bar">
           <div>
             <span class="eyebrow" data-i18n="portal.eyebrow">Teamzone</span>
-            <h1 data-i18n="portal.title">Data-analyse</h1>
+            <h1 data-i18n="portal.title">Teamportaal</h1>
           </div>
           <div style="text-align:right">
             <div class="portal__user"><span id="user-email"></span> · <span class="status-dot" id="api-dot"></span><span id="api-status" data-i18n="portal.api.checking">Server controleren...</span></div>
@@ -31,28 +31,73 @@
 
         <div class="alert alert--info" id="portal-info" role="status"></div>
 
-        <div class="modules" id="modules" role="group" aria-label="Boat class"></div>
-        <div class="tabs" id="tabs" role="tablist"></div>
+        <!-- Sections: who sees which is set per person in Supabase (team_members: analysis, is_admin) -->
+        <nav class="ptabs" id="ptabs" role="tablist">
+          <button type="button" data-sec="docs" data-i18n="tp.sec.docs" hidden>Documenten</button>
+          <button type="button" data-sec="analysis" data-i18n="tp.sec.analysis" hidden>Data-analyse</button>
+          <button type="button" data-sec="log" data-i18n="tp.sec.log" hidden>Toegangslog</button>
+        </nav>
 
-        <div class="portal-grid">
-          <div class="box">
-            <form id="run-form"></form>
+        <!-- Team documents: files only come through the analysis server (name on every PDF page + access log) -->
+        <div class="psec" id="sec-docs" hidden>
+          <div class="docs-grid">
+            <aside class="box">
+              <h2 data-i18n="tp.folders">Mappen</h2>
+              <ul class="folders" id="folders"></ul>
+              <form class="admin-only new-folder" id="new-folder" hidden>
+                <input name="name" required maxlength="80" placeholder="Nieuwe map" data-i18n-attr="placeholder:team.folder.new.ph" aria-label="Nieuwe map">
+                <button class="btn btn--ghost" type="submit" data-i18n="tp.folder.add">+ Map</button>
+              </form>
+            </aside>
+            <div class="box">
+              <div id="folder-head"></div>
+              <div class="admin-only admin-bar" id="admin-bar" hidden>
+                <label class="btn btn--ghost upload-btn"><span data-i18n="tp.upload">Bestanden uploaden</span><input type="file" id="doc-upload" multiple hidden></label>
+                <button class="btn btn--ghost" type="button" id="folder-access" data-i18n="tp.access">Wie heeft toegang?</button>
+                <button class="btn btn--ghost danger" type="button" id="folder-delete" data-i18n="tp.folder.delete">Map verwijderen</button>
+              </div>
+              <div class="access-panel" id="access-panel" hidden></div>
+              <div class="alert alert--error" id="docs-error" role="alert"></div>
+              <div class="alert alert--info" id="docs-info" role="status"></div>
+              <ul class="reports" id="doc-list"></ul>
+              <p class="form__small" data-i18n="tp.docs.note">Vertrouwelijk, enkel voor het team. PDF's krijgen bij het openen je naam en het tijdstip op elke pagina, en elke opening wordt bijgehouden.</p>
+            </div>
           </div>
-          <aside class="box">
-            <h2 id="reports-title" data-i18n="portal.reports">Jouw rapporten</h2>
-            <p class="form__small" style="margin-top:0" id="reports-note" data-i18n="portal.reports.note">Rapporten gemaakt in deze browsersessie. Download wat je wil bewaren.</p>
-            <ul class="reports" id="reports"><li class="empty" data-i18n="portal.reports.empty">Nog geen rapporten.</li></ul>
-          </aside>
+        </div>
+
+        <div class="psec" id="sec-analysis" hidden>
+          <div class="modules" id="modules" role="group" aria-label="Boat class"></div>
+          <div class="tabs" id="tabs" role="tablist"></div>
+
+          <div class="portal-grid">
+            <div class="box">
+              <form id="run-form"></form>
+            </div>
+            <aside class="box">
+              <h2 id="reports-title" data-i18n="portal.reports">Jouw rapporten</h2>
+              <p class="form__small" style="margin-top:0" id="reports-note" data-i18n="portal.reports.note">Rapporten gemaakt in deze browsersessie. Download wat je wil bewaren.</p>
+              <ul class="reports" id="reports"><li class="empty" data-i18n="portal.reports.empty">Nog geen rapporten.</li></ul>
+            </aside>
+          </div>
+        </div>
+
+        <div class="psec" id="sec-log" hidden>
+          <div class="box">
+            <h2 data-i18n="tp.sec.log">Toegangslog</h2>
+            <p class="form__small" style="margin-top:0" data-i18n="tp.log.note">Wie opende of downloadde welk document, en wanneer. Enkel zichtbaar voor beheerders; niemand kan dit wijzigen.</p>
+            <div class="log-wrap" id="log-table"></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="assets/js/config.js?v=14"></script>
-  <script src="assets/js/i18n.js?v=14"></script>
-  <script src="assets/js/main.js?v=14"></script>
-  <script src="assets/js/modules.js?v=14"></script>
-  <script src="assets/js/auth.js?v=14"></script>
-  <script src="assets/js/portal.js?v=14"></script>
+  <script src="assets/js/config.js?v=15"></script>
+  <script src="assets/js/i18n.js?v=15"></script>
+  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/modules.js?v=15"></script>
+  <script src="assets/js/auth.js?v=15"></script>
+  <script src="assets/js/portal.js?v=15"></script>
+  <script src="assets/js/team.js?v=15"></script>
 </body>
 </html>
