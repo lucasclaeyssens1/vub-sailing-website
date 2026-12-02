@@ -178,7 +178,7 @@
     const { data, error } = await sb.from("reports").select("*").order("created_at", { ascending: false }).limit(300);
     if (error) {                                   // table not created yet: keep the session-only list
       archive = null; setListHeading(false); renderReports();
-      say("portal-info", t("portal.archive.off"));
+      say("portal-info", `${t("portal.archive.off")} (${error.code || ""} ${error.message || ""})`);
       return;
     }
     archive = data; setListHeading(true); renderReports();
