@@ -58,7 +58,7 @@
   function renderFolders() {
     $("folders").innerHTML = folders.length ? folders.map((f) => `
       <li><button type="button" data-id="${esc(f.id)}" aria-current="${current && f.id === current.id}">${esc(f.name)}</button></li>`).join("")
-      : `<li class="empty">${t("tp.folders.none")}</li>`;
+      : `<li class="empty">${t(me && me.is_admin ? "tp.folders.none.admin" : "tp.folders.none")}</li>`;
   }
 
   async function loadDocs() {
