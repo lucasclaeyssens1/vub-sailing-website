@@ -281,7 +281,9 @@
       }
     } catch (err) {
       say("run-info", "");
-      say("run-error", `${t("portal.failed")} ${err.message}`);
+      // No answer at all (connection dropped: server restarting, asleep or out of memory) -> a clear message
+      const lost = err instanceof TypeError || /failed to fetch|load failed|networkerror/i.test(err.message || "");
+      say("run-error", lost ? t("portal.lost") : `${t("portal.failed")} ${err.message}`);
     } finally {
       btn.classList.remove("busy"); btn.disabled = false;
     }
