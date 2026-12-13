@@ -433,6 +433,7 @@ p { margin: 0 0 1em; }
 .sponsors__main .sponsor img { height: 74px; width: auto; max-width: 260px; }
 .sponsors__rest .sponsor img { height: 40px; width: auto; max-width: 170px; }
 .sponsors__rest .sponsor img.is-tall { height: 58px; }
+.sponsors__rest .sponsor img.is-small { height: 30px; }   /* wide wordmarks look bigger at the same height */
 a.sponsor img { transition: transform .2s; }
 a.sponsor:hover img { transform: scale(1.04); }
 .sponsors__main .sponsor--text { font: 800 clamp(1.2rem, 2.2vw, 1.6rem)/1.1 var(--font-head); color: var(--text); letter-spacing: -.01em; }
