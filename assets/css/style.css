@@ -426,3 +426,16 @@ p { margin: 0 0 1em; }
 .log-table th, .log-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .log-table th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .log-table small { color: var(--muted); }
+
+/* Sponsor logo wall: logos in their own colours at the same visual height; a name where no logo file is available yet */
+.sponsors__main, .sponsors__rest { align-items: center; }
+.sponsor { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+.sponsors__main .sponsor img { height: 74px; width: auto; max-width: 260px; }
+.sponsors__rest .sponsor img { height: 40px; width: auto; max-width: 170px; }
+.sponsors__rest .sponsor img.is-tall { height: 58px; }
+a.sponsor img { transition: transform .2s; }
+a.sponsor:hover img { transform: scale(1.04); }
+.sponsors__main .sponsor--text { font: 800 clamp(1.2rem, 2.2vw, 1.6rem)/1.1 var(--font-head); color: var(--text); letter-spacing: -.01em; }
+.sponsors__rest .sponsor--text { color: var(--muted); font-weight: 600; }
+a.sponsor--text:hover { color: var(--accent-2); }
+.sponsors__rest { gap: 18px 34px; }
