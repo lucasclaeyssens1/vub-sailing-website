@@ -1,5 +1,7 @@
 # VUB Sailing website
 
+Live at **https://vubsailing.com** (domain at Cloudflare, DNS only → GitHub Pages; `CNAME` file in this folder).
+
 Plain HTML, CSS and JavaScript. No build step, nothing to install. This folder **is** the public GitHub repository.
 
 ## How it fits together
