@@ -97,7 +97,7 @@ URLs and `ALLOWED_ORIGINS`, and fill in `og:url` in `index.html`.
 - **Render's disk is wiped on every restart/deploy.** Each report works on its own, but the "history" in session
   reports (comparisons with earlier sessions) only knows sessions run since the last restart. When that matters:
   a Render persistent disk (paid) or storing the logbook in Supabase.
-- **Contact email** (`lucas.claeyssens1@gmail.com`) is public on the site: expect some spam. Change it in
+- **Contact email** (`info@vubsailing.com`, forwarded to Gmail via Cloudflare Email Routing) is public on the site: expect some spam. Change it in
   `main.js` (`SITE.email`) and `contact.html`.
 - **Photo credits:** the footer credits Sailing Energy / World Sailing. Check which photographer took which photo.
 - **Partner logos** are not used until each partner sends theirs with permission.

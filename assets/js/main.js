@@ -6,7 +6,7 @@
    Add a page: copy a page, keep <div id="site-header"></div> and <div id="site-footer"></div>, add it to NAV below. */
 
 const SITE = {
-  email: "lucas.claeyssens1@gmail.com",
+  email: "info@vubsailing.com",
   instagram: "https://www.instagram.com/nacra17bel/",
   // The main menu. All pages are equal. "key" is the translation key, "nl" the Dutch text.
   NAV: [
