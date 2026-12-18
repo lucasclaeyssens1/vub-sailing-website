@@ -486,10 +486,16 @@ a.sponsor--text:hover { color: var(--accent-2); }
 .nav__item:hover .nav__sub, .nav__item:focus-within .nav__sub { opacity: 1; visibility: visible; transform: none; }
 .nav .nav__sub a { padding: 10px 12px; border-radius: 8px; font-size: .92rem; opacity: 1; white-space: nowrap; }
 .nav .nav__sub a:hover { background: var(--surface); color: var(--accent-2); }
+.nav__expand { display: none; }
 @media (max-width: 860px) {
-  .nav__item { flex-direction: column; }
+  .nav__item { flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
+  .nav__item > a { flex: 1; border-bottom: 0; }
   .nav__item::after { display: none; }
-  .nav__sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-radius: 0; padding: 0 0 6px 16px; min-width: 0; }
+  .nav__expand { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; background: none; border: 0; color: var(--text); cursor: pointer; }
+  .nav__expand svg { transition: transform .25s; }
+  .nav__item.open .nav__expand svg { transform: rotate(180deg); }
+  .nav__sub { position: static; display: none; width: 100%; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-radius: 0; padding: 0 0 8px 16px; min-width: 0; }
+  .nav__item.open .nav__sub { display: flex; }
   .nav .nav__sub a { padding: 10px 4px; font-size: 1rem; color: var(--muted); border-bottom: 0; }
 }
 #ploeg, #wie-is-wie, #resultaten, #kalender { scroll-margin-top: calc(var(--nav-h) + 12px); }

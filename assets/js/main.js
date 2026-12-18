@@ -36,7 +36,8 @@ function renderHeader() {
     const a = `<a href="${n.href}" data-i18n="${n.key}"${current}>${n.nl}</a>`;
     if (!n.sub) return a;
     const sub = n.sub.map((s) => `<a href="${s.href}" data-i18n="${s.key}">${s.nl}</a>`).join("");
-    return `<div class="nav__item">${a}<div class="nav__sub">${sub}</div></div>`;
+    const toggle = `<button type="button" class="nav__expand" aria-expanded="false" aria-label="Toon onderdelen" data-i18n-attr="aria-label:nav.expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+    return `<div class="nav__item">${a}${toggle}<div class="nav__sub">${sub}</div></div>`;   // the button only shows in the mobile menu
   }).join("");
   el.outerHTML = `
   <header class="site-header">
@@ -152,6 +153,11 @@ function initMenu() {
     btn.setAttribute("aria-expanded", String(open));
   });
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+  // Mobile menu: the parts under Team stay folded until the arrow is tapped
+  nav.querySelectorAll(".nav__expand").forEach((b) => b.addEventListener("click", () => {
+    const open = b.parentElement.classList.toggle("open");
+    b.setAttribute("aria-expanded", String(open));
+  }));
   document.addEventListener("keydown", (e) => e.key === "Escape" && close());
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 }

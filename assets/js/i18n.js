@@ -11,6 +11,7 @@ window.I18N = {
     "nav.sub.people": "Who is who",
     "nav.sub.results": "Results",
     "nav.sub.calendar": "Calendar",
+    "nav.expand": "Show sections",
     "res.eyebrow": "Results",
     "res.title": "On the water",
     "res.lead": "Eline and Lucas's Nacra 17 results since the Paris 2024 Olympic Games, and where to follow the upcoming races live.",
@@ -301,6 +302,7 @@ window.I18N = {
     "nav.sub.people": "Wie is wie",
     "nav.sub.results": "Resultaten",
     "nav.sub.calendar": "Kalender",
+    "nav.expand": "Toon onderdelen",
     /* Page titles (switching back from English) and texts that only exist in JavaScript */
     "meta.title.home": "VUB Sailing | Waar kennis wind vangt",
     "meta.title.team": "Team | VUB Sailing",
