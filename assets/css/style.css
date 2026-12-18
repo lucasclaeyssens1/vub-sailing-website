@@ -499,3 +499,8 @@ a.sponsor--text:hover { color: var(--accent-2); }
   .nav .nav__sub a { padding: 10px 4px; font-size: 1rem; color: var(--muted); border-bottom: 0; }
 }
 #ploeg, #wie-is-wie, #resultaten, #kalender { scroll-margin-top: calc(var(--nav-h) + 12px); }
+@media (max-width: 860px) {
+  /* Phone menu: every item stays black (no blue for the current page, a tapped link or a stuck hover) */
+  .nav a, .nav a:hover, .nav a:focus, .nav a:active, .nav a[aria-current="page"] { color: var(--text); -webkit-tap-highlight-color: transparent; }
+  .nav .nav__sub a, .nav .nav__sub a:hover { color: var(--muted); background: none; }
+}
