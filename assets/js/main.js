@@ -11,7 +11,14 @@ const SITE = {
   // The main menu. All pages are equal. "key" is the translation key, "nl" the Dutch text.
   NAV: [
     { href: "index.html", key: "nav.home", nl: "Home" },
-    { href: "team.html", key: "nav.team", nl: "Team" },
+    { href: "team.html", key: "nav.team", nl: "Team", also: ["resultaten.html"],
+      // Shown on hover (desktop) and indented under Team (mobile menu)
+      sub: [
+        { href: "team.html#ploeg", key: "nav.sub.crew", nl: "De ploeg rond de boot" },
+        { href: "team.html#wie-is-wie", key: "nav.sub.people", nl: "Wie is wie" },
+        { href: "resultaten.html#resultaten", key: "nav.sub.results", nl: "Resultaten" },
+        { href: "resultaten.html#kalender", key: "nav.sub.calendar", nl: "Kalender" },
+      ] },
     { href: "partners.html", key: "nav.partners", nl: "Partners" },
     { href: "contact.html", key: "nav.contact", nl: "Word partner" },
   ],
@@ -24,9 +31,13 @@ const LOGO = '<img src="assets/img/logo.png" alt="VUB Sailing" width="600" heigh
 function renderHeader() {
   const el = document.getElementById("site-header");
   if (!el) return;
-  const links = SITE.NAV.map(
-    (n) => `<a href="${n.href}" data-i18n="${n.key}"${n.href === page ? ' aria-current="page"' : ""}>${n.nl}</a>`
-  ).join("");
+  const links = SITE.NAV.map((n) => {
+    const current = n.href === page || (n.also || []).includes(page) ? ' aria-current="page"' : "";
+    const a = `<a href="${n.href}" data-i18n="${n.key}"${current}>${n.nl}</a>`;
+    if (!n.sub) return a;
+    const sub = n.sub.map((s) => `<a href="${s.href}" data-i18n="${s.key}">${s.nl}</a>`).join("");
+    return `<div class="nav__item">${a}<div class="nav__sub">${sub}</div></div>`;
+  }).join("");
   el.outerHTML = `
   <header class="site-header">
     <div class="wrap">

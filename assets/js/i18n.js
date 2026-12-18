@@ -7,6 +7,10 @@ window.I18N = {
   en: {
     "meta.title.results": "Results and calendar | VUB Sailing",
     "nav.results": "Results and calendar",
+    "nav.sub.crew": "The crew around the boat",
+    "nav.sub.people": "Who is who",
+    "nav.sub.results": "Results",
+    "nav.sub.calendar": "Calendar",
     "res.eyebrow": "Results",
     "res.title": "On the water",
     "res.lead": "Eline and Lucas's Nacra 17 results since the Paris 2024 Olympic Games, and where to follow the upcoming races live.",
@@ -293,6 +297,10 @@ window.I18N = {
   nl: {
     "meta.title.results": "Resultaten en kalender | VUB Sailing",
     "nav.results": "Resultaten en kalender",
+    "nav.sub.crew": "De ploeg rond de boot",
+    "nav.sub.people": "Wie is wie",
+    "nav.sub.results": "Resultaten",
+    "nav.sub.calendar": "Kalender",
     /* Page titles (switching back from English) and texts that only exist in JavaScript */
     "meta.title.home": "VUB Sailing | Waar kennis wind vangt",
     "meta.title.team": "Team | VUB Sailing",
