@@ -83,7 +83,7 @@ p { margin: 0 0 1em; }
     transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .3s ease, transform .3s var(--ease), visibility .3s; }
   .nav.open { transform: none; opacity: 1; visibility: visible; }
   .nav a { padding: 16px 4px; font-size: 1.15rem; border-bottom: 1px solid var(--line); opacity: 1; }
-  .nav a[aria-current="page"] { box-shadow: none; color: var(--accent-2); }
+  .nav a[aria-current="page"] { box-shadow: none; color: var(--text); }
   .nav__util { justify-content: space-between; margin: 18px 0 0; }
   .nav .nav__login { padding: 8px 4px; font-size: .85rem; border-bottom: 0; }
   .menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
