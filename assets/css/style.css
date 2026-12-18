@@ -458,7 +458,6 @@ a.sponsor--text:hover { color: var(--accent-2); }
 .results a:hover { color: var(--accent-2); text-decoration: underline; }
 .results tr.is-oly td { background: rgba(52, 76, 138, .07); }
 .results tr.is-oly a::after { content: " ◆"; color: var(--accent); font-size: .8em; }
-.results tr.is-best td.num b { color: var(--accent); }
 .results__note { text-align: center; color: var(--muted); margin-top: 18px; font-size: .95rem; }
 .events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
 .event { display: flex; flex-direction: column; gap: 4px; padding: 22px 24px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: transform .2s, border-color .2s; }
