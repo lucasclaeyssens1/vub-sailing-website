@@ -5,6 +5,32 @@
    To add a language later (e.g. French): add a "fr" block and a button in main.js. */
 window.I18N = {
   en: {
+    "meta.title.results": "Results and calendar | VUB Sailing",
+    "nav.results": "Results and calendar",
+    "res.eyebrow": "Results",
+    "res.title": "On the water",
+    "res.lead": "Eline and Lucas's Nacra 17 results since the Paris 2024 Olympic Games, and where to follow the upcoming races live.",
+    "res.oly.eyebrow": "Olympic Games",
+    "res.oly.title": "Paris 2024",
+    "res.oly.p": "In August 2024 Eline and Lucas represented Belgium in the Nacra 17 at the Olympic Games, on the Olympic sailing waters of Marseille.",
+    "res.past.eyebrow": "Recent seasons",
+    "res.past.title": "Results",
+    "res.col.date": "Date",
+    "res.col.event": "Event",
+    "res.col.place": "Venue",
+    "res.col.rank": "Final ranking",
+    "res.ev.ec": "European Championship",
+    "res.ev.wc": "World Championship",
+    "res.ev.oly": "Paris 2024 Olympic Games",
+    "res.ev.gdynia": "Gdynia, PL · Olympic qualifier",
+    "res.past.note": "Full race-by-race results are on <a href=\"https://nacra17.org\" target=\"_blank\" rel=\"noopener\">nacra17.org</a>.",
+    "res.next.eyebrow": "Upcoming events",
+    "res.next.title": "Follow us live",
+    "res.next.lead": "The main Nacra 17 events of 2027. During the event, the link takes you to the results, and often live tracking or a broadcast.",
+    "res.next.note": "Daily updates from the water on Instagram: <a href=\"https://www.instagram.com/nacra17bel/\" target=\"_blank\" rel=\"noopener\">@nacra17bel</a>.",
+    "res.next.team": "The people behind VUB Sailing.",
+    "team.results.link": "Results and upcoming races",
+    "team.results.p": "From Paris 2024 to now, and where to follow us.",
     /* Meta */
     "meta.title.home": "VUB Sailing | Where Knowledge Meets the Wind",
     "meta.title.team": "Team | VUB Sailing",
@@ -265,6 +291,8 @@ window.I18N = {
   },
 
   nl: {
+    "meta.title.results": "Resultaten en kalender | VUB Sailing",
+    "nav.results": "Resultaten en kalender",
     /* Page titles (switching back from English) and texts that only exist in JavaScript */
     "meta.title.home": "VUB Sailing | Waar kennis wind vangt",
     "meta.title.team": "Team | VUB Sailing",

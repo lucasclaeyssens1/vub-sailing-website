@@ -60,7 +60,7 @@ function renderFooter() {
         </div>
         <div>
           <h4 data-i18n="footer.explore">Ontdek</h4>
-          <ul>${SITE.NAV.map((n) => `<li><a href="${n.href}" data-i18n="${n.key}">${n.nl}</a></li>`).join("")}</ul>
+          <ul>${SITE.NAV.map((n) => `<li><a href="${n.href}" data-i18n="${n.key}">${n.nl}</a></li>`).join("")}<li><a href="resultaten.html" data-i18n="nav.results">Resultaten en kalender</a></li></ul>
         </div>
         <div>
           <h4 data-i18n="footer.contact">Contact</h4>
