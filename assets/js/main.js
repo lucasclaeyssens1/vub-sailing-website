@@ -11,13 +11,13 @@ const SITE = {
   // The main menu. All pages are equal. "key" is the translation key, "nl" the Dutch text.
   NAV: [
     { href: "index.html", key: "nav.home", nl: "Home" },
-    { href: "team.html", key: "nav.team", nl: "Team", also: ["resultaten.html"],
+    { href: "team.html", key: "nav.team", nl: "Team",
       // Shown on hover (desktop) and indented under Team (mobile menu)
       sub: [
         { href: "team.html#ploeg", key: "nav.sub.crew", nl: "De ploeg rond de boot" },
         { href: "team.html#wie-is-wie", key: "nav.sub.people", nl: "Wie is wie" },
-        { href: "resultaten.html#resultaten", key: "nav.sub.results", nl: "Resultaten" },
-        { href: "resultaten.html#kalender", key: "nav.sub.calendar", nl: "Kalender" },
+        { href: "team.html#resultaten", key: "nav.sub.results", nl: "Resultaten" },
+        { href: "team.html#kalender", key: "nav.sub.calendar", nl: "Kalender" },
       ] },
     { href: "partners.html", key: "nav.partners", nl: "Partners" },
     { href: "contact.html", key: "nav.contact", nl: "Word partner" },
@@ -71,7 +71,7 @@ function renderFooter() {
         </div>
         <div>
           <h4 data-i18n="footer.explore">Ontdek</h4>
-          <ul>${SITE.NAV.map((n) => `<li><a href="${n.href}" data-i18n="${n.key}">${n.nl}</a></li>`).join("")}<li><a href="resultaten.html" data-i18n="nav.results">Resultaten en kalender</a></li></ul>
+          <ul>${SITE.NAV.map((n) => `<li><a href="${n.href}" data-i18n="${n.key}">${n.nl}</a></li>`).join("")}<li><a href="team.html#resultaten" data-i18n="nav.results">Resultaten en kalender</a></li></ul>
         </div>
         <div>
           <h4 data-i18n="footer.contact">Contact</h4>
